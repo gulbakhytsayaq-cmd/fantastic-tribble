@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense List</title>
+
+    <style>
+      body {
+        background: #111;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        width: 420px;
+        background: #f4f6f8;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 5px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: gray;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 8px;
+        display: none;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 10px;
+        background: #1e88e5;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      .total {
+        text-align: center;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .expense-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .expense-item button {
+        width: 25px;
+        height: 25px;
+        padding: 0;
+        border-radius: 50%;
+        background: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Expense List</h1>
+      <p class="subtitle">Add what you spent</p>
+
+      <div class="card">
+        <h3>Add Expense</h3>
+
+        <label>Name</label>
+        <input id="name" type="text" placeholder="Taxi" />
+
+        <label>Amount</label>
+        <input id="amount" type="number" placeholder="2000" />
+
+        <p class="error" id="error">Please fill out all fields</p>
+
+        <button onclick="addExpense()">Add</button>
+      </div>
+
+      <div class="card total">Total: <span id="total">0</span> ₸</div>
+
+      <div class="card">
+        <h3>Expenses</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+
+    <script>
+      let total = 0;
+
+      function addExpense() {
+        const name = document.getElementById("name").value;
+        const amount = document.getElementById("amount").value;
+        const error = document.getElementById("error");
+
+        if (name === "" || amount === "") {
+          error.style.display = "block";
+          return;
+        }
+
+        error.style.display = "none";
+
+        const list = document.getElementById("list");
+
+        const item = document.createElement("div");
+        item.className = "expense-item";
+
+        item.innerHTML = `
+        <span>${name}</span>
+        <span>${amount} ₸</span>
+        <button onclick="removeExpense(this, ${amount})">✖</button>
+      `;
+
+        list.appendChild(item);
+
+        total += Number(amount);
+        document.getElementById("total").innerText = total;
+
+        document.getElementById("name").value = "";
+        document.getElementById("amount").value = "";
+      }
+
+      function removeExpense(btn, amount) {
+        btn.parentElement.remove();
+        total -= amount;
+        document.getElementById("total").innerText = total;
+      }
+    </script>
+  </body>
+</html>
